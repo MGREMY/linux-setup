@@ -2,14 +2,14 @@ namespace Host.Cli.Command;
 
 public enum SetupType
 {
-    Dotnet,
-    Nvm,
+    OmZsh = 0,
+    Dotnet = 1,
+    Nvm = 2,
     Pnpm,
-    OmZsh,
+    Git,
     Neovim,
     JetbrainsToolbox,
     VsCode,
-    Git,
 }
 
 public interface ISetup

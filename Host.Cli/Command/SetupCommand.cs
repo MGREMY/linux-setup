@@ -69,9 +69,10 @@ internal class SetupCommand : AsyncCommand<SetupCommandSetting>
 
         try
         {
-            foreach (var selectedSetup in selectedSetups)
+            // Order by for priorities: 0 = more important so first in list
+            foreach (var selectedSetup in selectedSetups.Select(Enum.Parse<SetupType>).OrderBy(x => x))
             {
-                var setup = _setupFactory.GetSetup(Enum.Parse<SetupType>(selectedSetup));
+                var setup = _setupFactory.GetSetup(selectedSetup);
                 var result = await setup.Setup(commandSettings, ct);
 
                 if (result != 0) return result;
