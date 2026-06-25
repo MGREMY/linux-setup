@@ -3,8 +3,9 @@ namespace Host.Cli.Command;
 public enum SetupType
 {
     OmZsh = 0,
-    Dotnet = 1,
-    Nvm = 2,
+    Docker = 1,
+    Dotnet = 2,
+    Nvm,
     Pnpm,
     Git,
     Neovim,

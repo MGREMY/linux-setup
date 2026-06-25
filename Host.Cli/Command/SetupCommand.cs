@@ -55,6 +55,7 @@ internal class SetupCommand : AsyncCommand<SetupCommandSetting>
             ])
             .AddChoiceGroup("tools", [
                 nameof(SetupType.OmZsh),
+                nameof(SetupType.Docker),
             ])
             .AddChoiceGroup("IDE", [
                 nameof(SetupType.JetbrainsToolbox),

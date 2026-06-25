@@ -47,7 +47,7 @@ public class DotnetSetup : ISetup
         await _console.Status()
             .Spinner(Constant.Styles.Spinner)
             .SpinnerStyle(Constant.Styles.SpinnerStyle)
-            .StartAsync("Downloading...", async ctx =>
+            .StartAsync("Downloading...", async _ =>
             {
                 using var client = _httpClientFactory.CreateClient(nameof(DotnetSetup));
                 await HttpHelper.DownloadFileAsync(client, InstallerDownloadUrl, installScriptPath, ct);
